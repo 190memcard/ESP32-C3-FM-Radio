@@ -1,0 +1,11 @@
+# Arduino build products / Результати компіляції
+build/
+*.elf
+*.bin
+*.hex
+*.map
+# IDE and OS files / Файли IDE та ОС
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

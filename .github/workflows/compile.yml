@@ -1,0 +1,26 @@
+name: Build ESP32-C3 sketch
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install ESP32 core / Встановлення ESP32 core
+        run: |
+          arduino-cli config init --overwrite
+          arduino-cli config add board_manager.additional_urls https://espressif.github.io/arduino-esp32/package_esp32_index.json
+          arduino-cli core update-index
+          arduino-cli core install esp32:esp32
+      - name: Install libraries / Встановлення бібліотек
+        run: arduino-cli lib install "U8g2" "PU2CLR RDA5807"
+      - name: Compile / Компіляція
+        run: arduino-cli compile --fqbn esp32:esp32:esp32c3 firmware/FM_Radio_V1_0
